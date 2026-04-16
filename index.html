@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luckzs Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Rajdhani:wght@600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050c1f;
+      --card-bg: #081535;
+      --card-border: #1a3a7a;
+      --green: #00e94a;
+      --green-dark: #00b83a;
+      --blue-bright: #1a6fff;
+      --blue-electric: #00cfff;
+      --gold: #ffd700;
+      --text: #e8f0ff;
+      --text-dim: #8aa3cc;
+      --price: #ffffff;
+      --btn-bg: #1a2fff;
+      --btn-hover: #2a4fff;
+      --lightning: #4af0ff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      font-family: 'Nunito', sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Animated background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 20% 30%, rgba(0,100,255,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 80% 70%, rgba(0,200,255,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 60% at 50% 50%, rgba(26,111,255,0.06) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 32px 20px 20px;
+      background: linear-gradient(180deg, #0a1a40 0%, transparent 100%);
+      border-bottom: 2px solid rgba(0,150,255,0.2);
+    }
+
+    header .store-name {
+      font-family: 'Bangers', cursive;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      letter-spacing: 6px;
+      background: linear-gradient(135deg, #fff 0%, var(--blue-electric) 50%, var(--green) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: none;
+      filter: drop-shadow(0 0 20px rgba(0,207,255,0.5));
+    }
+
+    header .tagline {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--green);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    /* ── SEARCH / FILTER BAR ── */
+    .filter-bar {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 16px 20px;
+      flex-wrap: wrap;
+    }
+
+    .filter-bar input {
+      background: rgba(255,255,255,0.07);
+      border: 1.5px solid rgba(0,150,255,0.3);
+      border-radius: 8px;
+      color: #fff;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 10px 18px;
+      outline: none;
+      transition: border-color 0.2s;
+      width: 260px;
+    }
+    .filter-bar input::placeholder { color: var(--text-dim); }
+    .filter-bar input:focus { border-color: var(--blue-electric); }
+
+    .filter-tag {
+      background: rgba(26,111,255,0.15);
+      border: 1.5px solid rgba(26,111,255,0.4);
+      border-radius: 20px;
+      color: var(--blue-electric);
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 7px 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .filter-tag:hover, .filter-tag.active {
+      background: var(--blue-bright);
+      border-color: var(--blue-bright);
+      color: #fff;
+    }
+
+    /* ── GRID ── */
+    .grid {
+      position: relative;
+      z-index: 5;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+      padding: 20px 24px 60px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: linear-gradient(160deg, #0b1d4a 0%, #060e28 100%);
+      border: 1.5px solid var(--card-border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s cubic-bezier(.34,1.56,.64,1), box-shadow 0.25s;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.5), 0 0 0 0 rgba(0,207,255,0);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-6px) scale(1.015);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.6), 0 0 30px rgba(0,150,255,0.25);
+      border-color: rgba(0,207,255,0.5);
+    }
+
+    /* Green badge at top */
+    .card-badge {
+      background: linear-gradient(90deg, var(--green-dark), var(--green));
+      color: #003010;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 7px 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .card-badge svg { flex-shrink: 0; }
+
+    /* "Comprar agora" at top */
+    .card-buy-top {
+      background: rgba(10,25,70,0.95);
+      padding: 8px 12px;
+      text-align: center;
+    }
+
+    /* Art area */
+    .card-art {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0c2060 0%, #061030 50%, #0a1a50 100%);
+      height: 190px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Lightning lines decoration */
+    .card-art::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          transparent,
+          transparent 40px,
+          rgba(0,200,255,0.03) 40px,
+          rgba(0,200,255,0.03) 41px
+        );
+      pointer-events: none;
+    }
+
+    /* Electric glow radial behind icon */
+    .card-art::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 60% 55%, rgba(26,111,255,0.35) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .card-title {
+      font-family: 'Bangers', cursive;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      letter-spacing: 3px;
+      color: #fff;
+      text-shadow:
+        0 0 15px rgba(0,200,255,0.7),
+        2px 2px 0 rgba(0,0,0,0.8),
+        -1px -1px 0 rgba(0,0,0,0.5);
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 3;
+      line-height: 1;
+    }
+
+    /* Item icon placeholder (emoji-based illustration) */
+    .card-icon {
+      position: relative;
+      z-index: 2;
+      font-size: 5rem;
+      filter: drop-shadow(0 0 20px rgba(0,150,255,0.8));
+      animation: float 3s ease-in-out infinite;
+      margin-top: 20px;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-8px) rotate(2deg); }
+    }
+
+    /* Features list on card art */
+    .card-features {
+      position: absolute;
+      left: 10px;
+      bottom: 8px;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .feat {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.62rem;
+      font-weight: 800;
+      color: rgba(255,255,255,0.85);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      text-shadow: 0 1px 4px #000;
+    }
+    .feat-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .feat-dot.inv { background: #00cfff; }
+    .feat-dot.god { background: #ff4aff; }
+    .feat-dot.lvl { background: #ffd700; }
+    .feat-dot.fru { background: #ff6b35; }
+
+    /* Store watermark */
+    .store-watermark {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      z-index: 3;
+      text-align: center;
+    }
+    .store-watermark span {
+      display: block;
+      font-family: 'Bangers', cursive;
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.1;
+    }
+
+    /* Card body */
+    .card-body {
+      padding: 12px 14px 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .card-desc {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-stars {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stars {
+      display: flex;
+      gap: 1px;
+    }
+
+    .star {
+      color: var(--gold);
+      font-size: 1rem;
+      line-height: 1;
+    }
+    .star.half { position: relative; display: inline-block; }
+    .star.half::after {
+      content: '★';
+      position: absolute;
+      left: 0; top: 0;
+      color: #3a3a3a;
+      clip-path: inset(0 0 0 50%);
+    }
+
+    .review-count {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-dim);
+    }
+
+    .card-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .card-price {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1;
+    }
+
+    .card-points {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-dim);
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 4px;
+    }
+
+    .action-icons {
+      display: flex;
+      gap: 6px;
+    }
+
+    .action-icon {
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      background: rgba(0,100,255,0.2);
+      border: 1.5px solid rgba(0,150,255,0.35);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-size: 1rem;
+    }
+    .action-icon:hover { background: rgba(0,150,255,0.4); }
+
+    /* Buy button */
+    .btn-buy {
+      background: linear-gradient(135deg, #1a2fff, #0050cc);
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      padding: 10px 0;
+      width: 100%;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+      box-shadow: 0 4px 14px rgba(26,47,255,0.5);
+      margin-top: 8px;
+    }
+
+    .btn-buy:hover {
+      background: linear-gradient(135deg, #2a4fff, #0060ee);
+      box-shadow: 0 6px 20px rgba(26,47,255,0.7);
+      transform: translateY(-1px);
+    }
+
+    .btn-buy:active { transform: translateY(1px); }
+
+    .cart-icon {
+      width: 16px; height: 16px;
+      stroke: #fff;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ── LIGHTNING EFFECT TOP BAR ── */
+    .lightning-bar {
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg,
+        transparent 0%,
+        var(--green) 20%,
+        var(--blue-electric) 50%,
+        var(--green) 80%,
+        transparent 100%
+      );
+      animation: shimmer 2s linear infinite;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #050c1f; }
+    ::-webkit-scrollbar-thumb { background: #1a3a7a; border-radius: 4px; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px; }
+      .card-art { height: 150px; }
+      .card-icon { font-size: 3.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="lightning-bar"></div>
+
+<header>
+  <div class="store-name">⚡ LUCKZS STORE ⚡</div>
+  <div class="tagline">Entrega Automática · Blox Fruits · Contas Premium</div>
+</header>
+
+<div class="filter-bar">
+  <input type="text" placeholder="Buscar produto..." id="searchInput" oninput="filterCards()" />
+  <span class="filter-tag active" onclick="filterTag(this,'all')">Todos</span>
+  <span class="filter-tag" onclick="filterTag(this,'barato')">Mais Baratos</span>
+  <span class="filter-tag" onclick="filterTag(this,'top')">Top Vendidos</span>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<script>
+  const products = [
+    {
+      name: "GÁS",
+      emoji: "💨",
+      desc: "🥊 LVMAX + GHM + 💨 GÁS NO INVENTARIO + FRUTAS...",
+      price: "R$ 13,90",
+      points: "695 pontos",
+      rating: 4.5,
+      reviews: 667,
+      color: "#00cfff",
+      glowColor: "rgba(0,207,255,0.4)",
+    },
+    {
+      name: "CONTROL",
+      emoji: "🌀",
+      desc: "🥊 LVMAX + GHM + 💗 CONTROL NO INVENTARI...",
+      price: "R$ 29,90",
+      points: "1.495 pontos",
+      rating: 4.5,
+      reviews: 466,
+      color: "#c87aff",
+      glowColor: "rgba(200,122,255,0.4)",
+    },
+    {
+      name: "GRAVITY",
+      emoji: "🌌",
+      desc: "🥊 LVMAX + GHM + 🌌 GRAVITY NO INVENTARIO...",
+      price: "R$ 9,90",
+      points: "495 pontos",
+      rating: 4.5,
+      reviews: 515,
+      color: "#ff6bff",
+      glowColor: "rgba(255,107,255,0.4)",
+    },
+    {
+      name: "KITSUNE",
+      emoji: "🦊",
+      desc: "🥊 LVMAX + GHM + 🦊 KITSUNE NO INVENTARIO...",
+      price: "R$ 39,90",
+      points: "1.995 pontos",
+      rating: 4.0,
+      reviews: 325,
+      color: "#00e94a",
+      glowColor: "rgba(0,233,74,0.4)",
+    },
+    {
+      name: "YETI",
+      emoji: "🐻‍❄️",
+      desc: "🥊 LVMAX + GHM + 🐻‍❄️ YETI NO INVENTARIO + FRUTAS...",
+      price: "R$ 12,90",
+      points: "645 pontos",
+      rating: 4.5,
+      reviews: 564,
+      color: "#ffd700",
+      glowColor: "rgba(255,215,0,0.4)",
+    },
+    {
+      name: "DOUGH",
+      emoji: "🍞",
+      desc: "🥊 LVMAX + GHM + 🍞 DOUGH NO INVENTARIO + FRUTAS...",
+      price: "R$ 24,90",
+      points: "1.245 pontos",
+      rating: 4.5,
+      reviews: 412,
+      color: "#ff8c42",
+      glowColor: "rgba(255,140,66,0.4)",
+    },
+    {
+      name: "DRAGON",
+      emoji: "🐉",
+      desc: "🥊 LVMAX + GHM + 🐉 DRAGON NO INVENTARIO + FRUTAS...",
+      price: "R$ 49,90",
+      points: "2.495 pontos",
+      rating: 5.0,
+      reviews: 789,
+      color: "#ff3a3a",
+      glowColor: "rgba(255,58,58,0.4)",
+    },
+    {
+      name: "LEOPARD",
+      emoji: "🐆",
+      desc: "🥊 LVMAX + GHM + 🐆 LEOPARD NO INVENTARIO + FRUTAS...",
+      price: "R$ 59,90",
+      points: "2.995 pontos",
+      rating: 5.0,
+      reviews: 234,
+      color: "#ffa500",
+      glowColor: "rgba(255,165,0,0.4)",
+    },
+    {
+      name: "VENOM",
+      emoji: "☠️",
+      desc: "🥊 LVMAX + GHM + ☠️ VENOM NO INVENTARIO + FRUTAS...",
+      price: "R$ 19,90",
+      points: "995 pontos",
+      rating: 4.0,
+      reviews: 301,
+      color: "#7dff4a",
+      glowColor: "rgba(125,255,74,0.4)",
+    },
+    {
+      name: "BUDDHA",
+      emoji: "🧘",
+      desc: "🥊 LVMAX + GHM + 🧘 BUDDHA NO INVENTARIO + FRUTAS...",
+      price: "R$ 8,90",
+      points: "445 pontos",
+      rating: 4.5,
+      reviews: 892,
+      color: "#ffef00",
+      glowColor: "rgba(255,239,0,0.4)",
+    },
+  ];
+
+  function starsHTML(rating) {
+    let html = '<div class="stars">';
+    for (let i = 1; i <= 5; i++) {
+      if (i <= Math.floor(rating)) {
+        html += '<span class="star">★</span>';
+      } else if (i === Math.ceil(rating) && rating % 1 !== 0) {
+        html += '<span class="star" style="position:relative;display:inline-block;">★<span style="position:absolute;left:0;top:0;color:#2a2a4a;clip-path:inset(0 0 0 50%)">★</span></span>';
+      } else {
+        html += '<span class="star" style="color:#2a2a4a;">★</span>';
+      }
+    }
+    html += '</div>';
+    return html;
+  }
+
+  function cardHTML(p) {
+    return `
+      <div class="card" data-name="${p.name.toLowerCase()}" data-price="${parseFloat(p.price.replace('R$ ','').replace(',','.'))}">
+        <div class="card-badge">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#003010" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+          ENTREGA AUTOMÁTICA
+        </div>
+
+        <div class="card-art" style="--glow:${p.glowColor};">
+          <style>.card-art { background: linear-gradient(135deg,#0c2060,#061030,#0a1a50); } </style>
+          <div style="position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 60% 55%,${p.glowColor} 0%,transparent 70%);pointer-events:none;z-index:1;"></div>
+          <div class="card-title" style="color:${p.color};text-shadow:0 0 20px ${p.glowColor},2px 2px 0 rgba(0,0,0,0.9);">${p.name}</div>
+          <div class="card-icon">${p.emoji}</div>
+          <div class="card-features">
+            <div class="feat"><span class="feat-dot inv"></span>${p.name} INV</div>
+            <div class="feat"><span class="feat-dot god"></span>GOD HUMAN</div>
+            <div class="feat"><span class="feat-dot lvl"></span>LEVEL MAX</div>
+            <div class="feat"><span class="feat-dot fru"></span>FRUTAS E ITENS</div>
+          </div>
+          <div class="store-watermark"><span>LUCKZS</span><span>STORE</span></div>
+        </div>
+
+        <div class="card-body">
+          <div class="card-desc">${p.desc}</div>
+          <div class="card-stars">
+            ${starsHTML(p.rating)}
+            <span class="review-count">(${p.reviews})</span>
+          </div>
+          <div>
+            <div class="card-price-row">
+              <span class="card-price">${p.price}</span>
+            </div>
+            <div class="card-points">${p.points}</div>
+          </div>
+          <div class="card-actions">
+            <div class="action-icons">
+              <div class="action-icon" title="Compartilhar">🔗</div>
+              <div class="action-icon" title="Favoritar">⚡</div>
+            </div>
+          </div>
+          <button class="btn-buy" onclick="alert('Redirecionando para checkout: ${p.name}')">
+            <svg class="cart-icon" viewBox="0 0 24 24">
+              <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+            </svg>
+            Comprar agora
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderCards(list) {
+    document.getElementById('grid').innerHTML = list.map(cardHTML).join('');
+  }
+
+  renderCards(products);
+
+  function filterCards() {
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    const filtered = products.filter(p => p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q));
+    renderCards(filtered);
+  }
+
+  function filterTag(el, type) {
+    document.querySelectorAll('.filter-tag').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    let list = [...products];
+    if (type === 'barato') list.sort((a, b) => parseFloat(a.price.replace('R$ ','').replace(',','.')) - parseFloat(b.price.replace('R$ ','').replace(',','.')));
+    if (type === 'top') list.sort((a, b) => b.reviews - a.reviews);
+    renderCards(list);
+  }
+</script>
+
+</body>
+</html>
